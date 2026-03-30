@@ -186,14 +186,13 @@ def train_model_loss(model, criterion, optimizer, scheduler, trainloader, trains
     model.load_state_dict(best_model_wts)
     return epoch_loss
 
-def train_model_wrapper_vit_b(params, trainloader, trainset, valloader, valset, device, num_epochs):
+def train_model_wrapper_vit_b(params, trainloader, trainset, valloader, valset, device, num_epochs, n_classes):
   """
   params is list of parameters to optimise
   params[0] = Learning rate of optimiser
   params[1] = gamma of schedular
   """
 
-  classes = trainset.classes
   model = models.vit_b_16(weights = models.ViT_B_16_Weights.IMAGENET1K_SWAG_LINEAR_V1)
 
   for param in model.parameters():
@@ -204,7 +203,7 @@ def train_model_wrapper_vit_b(params, trainloader, trainset, valloader, valset, 
     nn.Linear(n_inputs, 512),
     nn.ReLU(),
     nn.Dropout(0.3),
-    nn.Linear(512, len(classes))
+    nn.Linear(512, n_classes)
   )
 
   for param in model.heads.head.parameters():
